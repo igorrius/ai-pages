@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Як печінка розбирає алкоголь — простими словами</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Інтерактивний посібник: шлях ковтка від рота до печінки, як працює алкогольдегідрогеназа (ADH) і звідки вона береться, скільки годин печінка розбирає випите, що насправді роблять сало, огірки, шашлик і кава, і де міфи.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M12 42c0-18 22-26 46-24 20 2 32 10 30 22-2 14-18 18-30 30-8 8-14 14-22 10C20 74 12 60 12 42z' fill='%239c2f3f'/%3E%3Ccircle cx='62' cy='38' r='9' fill='%232f7fd6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Same long-read layout as the IT guides: sticky section rail on desktop, chip bar on phones,
+   interactive "labs" are the only framed objects. Liver-burgundy accent.
+   Molecules have fixed hues everywhere: ethanol blue, acetaldehyde orange, acetate green, NAD+ violet,
+   and are always labelled, so meaning never rests on color alone. */
+:root{
+  --bg:#f6f3f1; --surface:#ffffff; --sunk:#efe9e5; --line:#e0d6cf;
+  --ink:#231a18; --muted:#66584f; --faint:#9a8b82;
+  --accent:#9c2f3f; --accent-strong:#c03a4e; --accent-soft:#f8e1e4;
+  --ok:#1f8a5e; --ok-soft:#dcf2e7; --warn:#a15c00; --warn-soft:#fbefd9; --bad:#b4233a; --bad-soft:#fae1e5;
+  --eth:#2f7fd6; --eth-soft:#e0ecfb; --ald:#e0662d; --ald-soft:#fde6da; --ace:#1f9a6a; --ace-soft:#daf3e8; --nad:#7b5bd6; --nad-soft:#ece6fb;
+  --liver:#a33a3f; --liver2:#c4564f; --organ:#e9d6cf; --organ-line:#cdb6ac; --body:#f1e7e1;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141010; --surface:#1c1716; --sunk:#241e1c; --line:#352c29;
+  --ink:#f0e8e4; --muted:#b3a49c; --faint:#7d6e66;
+  --accent:#ff9aa8; --accent-strong:#e8566b; --accent-soft:#3a1d22;
+  --ok:#4cc79a; --ok-soft:#14322a; --warn:#f0b357; --warn-soft:#3a2c14; --bad:#ff7d8f; --bad-soft:#3d1b22;
+  --eth:#5c9df0; --eth-soft:#172a42; --ald:#f08048; --ald-soft:#3d2418; --ace:#3dbb88; --ace-soft:#143326; --nad:#a08af0; --nad-soft:#251f3d;
+  --liver:#b8474c; --liver2:#d0625b; --organ:#3a2f2c; --organ-line:#56463f; --body:#2a2220;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141010; --surface:#1c1716; --sunk:#241e1c; --line:#352c29;
+  --ink:#f0e8e4; --muted:#b3a49c; --faint:#7d6e66;
+  --accent:#ff9aa8; --accent-strong:#e8566b; --accent-soft:#3a1d22;
+  --ok:#4cc79a; --ok-soft:#14322a; --warn:#f0b357; --warn-soft:#3a2c14; --bad:#ff7d8f; --bad-soft:#3d1b22;
+  --eth:#5c9df0; --eth-soft:#172a42; --ald:#f08048; --ald-soft:#3d2418; --ace:#3dbb88; --ace-soft:#143326; --nad:#a08af0; --nad-soft:#251f3d;
+  --liver:#b8474c; --liver2:#d0625b; --organ:#3a2f2c; --organ-line:#56463f; --body:#2a2220;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;margin:0}
+h2{font:700 clamp(1.45rem,1.1rem + 1.4vw,2rem)/1.2 var(--f-display);letter-spacing:-.01em}
+h3{font:600 1.15rem/1.35 var(--f-body)}
+p{margin:0}
+ul.list{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font:600 .72rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.small{font-size:.8rem;color:var(--muted)}
+b.eth,.c-eth{color:var(--eth)} b.ald,.c-ald{color:var(--ald)} b.ace,.c-ace{color:var(--ace)} b.nad,.c-nad{color:var(--nad)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:.9rem;min-width:0;white-space:nowrap;overflow:hidden}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span{color:var(--faint)}
+.crumbs b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.theme{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 .82rem var(--f-body);cursor:pointer}
+.theme:hover{border-color:var(--accent)}
+.chips{display:none}
+@media (max-width:1023px){
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none;font-size:.8rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--surface)}
+  .chips a.on{color:var(--accent);border-color:var(--accent)}
+}
+
+/* ---------- page grid ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:1fr;gap:40px}
+@media (min-width:1024px){.wrap{grid-template-columns:220px minmax(0,1fr);gap:56px}}
+.rail{display:none}
+@media (min-width:1024px){
+  .rail{display:block;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-self:start;padding-top:40px}
+  .rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:s}
+  .rail a{display:flex;gap:10px;align-items:baseline;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.9rem;line-height:1.35}
+  .rail a::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:500 .7rem var(--f-mono);color:var(--faint)}
+  .rail a:hover{color:var(--ink);background:var(--sunk)}
+  .rail a.on{color:var(--ink);background:var(--surface);box-shadow:inset 2px 0 0 var(--accent)}
+  .rail a.on::before{color:var(--accent)}
+}
+main{min-width:0;display:grid;gap:88px;padding-top:40px}
+section{display:grid;gap:22px;min-width:0}
+.sec-head{display:grid;gap:10px}
+.lead{font-size:1.08rem;color:var(--muted);max-width:66ch}
+.prose{display:grid;gap:14px;max-width:68ch}
+
+/* ---------- hero ---------- */
+.hero{display:grid;gap:24px;padding-top:8px}
+.hero h1{font:700 clamp(2rem,1.3rem + 3.4vw,3.4rem)/1.07 var(--f-display);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent-strong)}
+.hero .def{font-size:clamp(1.06rem,1rem + .4vw,1.26rem);max-width:62ch;line-height:1.55}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{font:500 .8rem var(--f-mono);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;color:var(--muted)}
+.analogy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.analogy div{background:var(--surface);padding:16px 18px;display:grid;gap:4px;align-content:start}
+.analogy b{font:600 .95rem var(--f-body)}
+.analogy .mono{font-size:.75rem}
+.analogy p{font-size:.92rem;color:var(--muted)}
+.note{border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);background:var(--warn-soft);border-radius:12px;padding:14px 16px;display:grid;gap:4px;font-size:.92rem}
+.note b{font-weight:600}
+
+/* ---------- generic blocks ---------- */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);display:grid;gap:18px;min-width:0}
+.lab-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.lab-head .eyebrow{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.cell{border-top:2px solid var(--line);padding-top:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.cell h3{font-size:1.02rem}
+.cell p{font-size:.94rem;color:var(--muted)}
+.cell.hot{border-top-color:var(--accent)}
+.cell.good{border-top-color:var(--ok)}
+.cell.risk{border-top-color:var(--bad)}
+.cell.eth{border-top-color:var(--eth)} .cell.ald{border-top-color:var(--ald)} .cell.ace{border-top-color:var(--ace)} .cell.nad{border-top-color:var(--nad)}
+.tag{display:inline-block;font:600 .68rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:5px;background:var(--sunk);color:var(--muted);vertical-align:middle}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+
+.btn{font:600 .88rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover:not(:disabled){background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 .85rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer;text-align:left}
+.seg button:hover{color:var(--ink);border-color:var(--faint)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.ctl-g{display:grid;gap:6px}
+.ctl-g > span{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+input[type="range"]{width:100%;accent-color:var(--accent-strong)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .74rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+svg text{font-family:var(--f-body)}
+
+/* ---------- journey ---------- */
+.journey{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media (min-width:860px){.journey{grid-template-columns:300px minmax(0,1fr);align-items:start}}
+.bodyfig{max-width:300px;width:100%;margin:0 auto;display:block}
+.bodyfig .org{fill:var(--organ);stroke:var(--organ-line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+.bodyfig .org.on{fill:var(--accent-soft);stroke:var(--accent-strong);stroke-width:2.5}
+.bodyfig .liver{fill:var(--liver)} .bodyfig .liver.on{fill:var(--liver2);stroke:var(--accent-strong)}
+.bodyfig .skin{fill:var(--body);stroke:var(--organ-line);stroke-width:1.5}
+.bodyfig .lbl{font:600 10.5px var(--f-mono);fill:var(--muted)}
+.bodyfig .vessel{fill:none;stroke:var(--organ-line);stroke-width:3;stroke-linecap:round;opacity:.7}
+.bodyfig .dot{fill:var(--eth)}
+.steps-nav{display:flex;flex-wrap:wrap;gap:6px}
+.steps-nav button{font:500 .82rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 11px;cursor:pointer}
+.steps-nav button[aria-pressed="true"]{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.stepcard{border-left:3px solid var(--accent);padding:4px 0 4px 16px;display:grid;gap:10px;min-height:220px;align-content:start}
+.stepcard h3{font:700 1.25rem/1.3 var(--f-display)}
+.stepcard p{color:var(--muted)}
+.stepcard .big{display:flex;flex-wrap:wrap;gap:10px 26px}
+.stepcard .big div{display:grid}
+.stepcard .big b{font:700 1.4rem var(--f-display);color:var(--ink)}
+.stepcard .big span{font-size:.8rem;color:var(--muted)}
+.stepbtns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- factory ---------- */
+.factory .scroll{overflow-x:auto;margin-inline:-4px;padding-inline:4px}
+.factory svg{width:100%;height:auto;display:block;min-width:540px}
+.factory .zone{fill:var(--sunk);stroke:var(--line);stroke-width:1.5}
+.factory .zone-t{font:600 11px var(--f-mono);fill:var(--muted);letter-spacing:.04em}
+.factory .st-body{stroke:var(--surface);stroke-width:2}
+.factory .st-t{font:700 13px var(--f-mono);fill:#fff}
+.factory .st-sub{font:500 10px var(--f-mono);fill:var(--muted)}
+.factory .pipe{fill:none;stroke:var(--line);stroke-width:8;stroke-linecap:round}
+.mol{transition:opacity .6s}
+.chomp{transform-origin:center;transform-box:fill-box}
+.chomp.go{animation:chomp .35s ease-out}
+@keyframes chomp{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.meter{display:grid;gap:6px}
+.meter label{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}
+.meter label b{font:600 .85rem var(--f-mono);font-variant-numeric:tabular-nums}
+.meter .track{height:12px;background:var(--sunk);border-radius:6px;overflow:hidden}
+.meter .fill{height:100%;width:0;border-radius:6px;transition:width .3s}
+.status{border-radius:10px;padding:12px 14px;border:1px solid var(--line);background:var(--sunk);font-size:.93rem;min-height:48px}
+.status.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.status.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.status.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 18px}
+.toggles label{display:inline-flex;gap:8px;align-items:center;font-size:.9rem;cursor:pointer}
+.toggles input{accent-color:var(--accent-strong);width:18px;height:18px}
+
+/* ---------- chemistry ---------- */
+.chem svg{width:100%;height:auto;display:block;max-height:300px}
+.chem .atomC{fill:#4b4b4b} .chem .atomO{fill:#d6423a} .chem .atomH{fill:#fff;stroke:#9a9a9a;stroke-width:1.5}
+:root[data-theme="dark"] .chem .atomC{fill:#9a9a9a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chem .atomC{fill:#9a9a9a}}
+.chem .bond{stroke:var(--faint);stroke-width:4;stroke-linecap:round}
+.chem .ga{transition:opacity .5s, transform .7s}
+.chem .atxt{font:700 11px var(--f-mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.chem .cap{font:600 13px var(--f-body);fill:var(--ink);text-anchor:middle}
+.chem .capsub{font:500 11px var(--f-mono);fill:var(--muted);text-anchor:middle}
+
+/* ---------- people ---------- */
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.person{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px;display:grid;gap:8px;align-content:start}
+.person .ph{display:flex;gap:10px;align-items:center}
+.person .em{font-size:1.6rem;line-height:1}
+.person h3{font-size:1rem}
+.person p{font-size:.9rem;color:var(--muted)}
+.mini{display:grid;gap:4px;font:500 .72rem var(--f-mono);color:var(--muted)}
+.mini div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center}
+.mini i{display:block;height:8px;border-radius:4px}
+
+/* ---------- time / forecast ---------- */
+.drinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.drink{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;background:var(--bg)}
+.drink .dh{display:flex;gap:10px;align-items:center}
+.drink .em{font-size:1.5rem;line-height:1}
+.drink b{font-size:.95rem}
+.drink .sub{font-size:.75rem;color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 1.1rem var(--f-body);cursor:pointer}
+.stepper button:hover{border-color:var(--accent);color:var(--accent)}
+.stepper output{font:700 1.15rem var(--f-display);min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.sl{display:grid;gap:4px}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-size:.88rem}
+.sl label b{font:600 .9rem var(--f-mono);font-variant-numeric:tabular-nums}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 24px;align-items:end}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.calc-out div{background:var(--surface);padding:14px 16px;display:grid;gap:2px}
+.calc-out b{font:700 1.3rem var(--f-display);font-variant-numeric:tabular-nums}
+.calc-out span{font-size:.8rem;color:var(--muted)}
+.tl,.chart-wrap{overflow-x:auto;padding-top:4px}
+.tl svg{width:100%;height:auto;display:block;overflow:visible;min-width:540px}
+.tl .ph-t{font:600 11px var(--f-body);fill:#fff}
+.tl .ax{font:500 10.5px var(--f-mono);fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px}
+
+/* ---------- snacks ---------- */
+.snacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.snack{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 8px;display:grid;gap:4px;justify-items:center;text-align:center;cursor:pointer;font:500 .8rem/1.25 var(--f-body);color:var(--ink)}
+.snack .em{font-size:1.7rem;line-height:1.1}
+.snack:hover{border-color:var(--faint)}
+.snack[aria-pressed="true"]{border-color:var(--accent-strong);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent-strong)}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible;min-width:540px}
+.chart-wrap svg text{font:500 11px var(--f-mono);fill:var(--muted)}
+.chart-wrap .grid line{stroke:var(--line);stroke-width:1}
+.snack-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.verdict-row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- myths ---------- */
+.myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.myth{perspective:900px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:190px}
+.myth .in{display:grid;width:100%;height:100%;min-height:190px;transition:transform .55s;transform-style:preserve-3d}
+.myth.flip .in{transform:rotateY(180deg)}
+.myth .f,.myth .b{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start;border:1px solid var(--line)}
+.myth .f{background:var(--surface)}
+.myth .b{background:var(--sunk);transform:rotateY(180deg)}
+.myth .em{font-size:1.6rem}
+.myth h3{font-size:1rem}
+.myth p{font-size:.88rem;color:var(--muted)}
+.myth .tag{justify-self:start}
+.myth .hint{font:500 .72rem var(--f-mono);color:var(--faint);margin-top:auto}
+
+/* ---------- quiz ---------- */
+.quiz{display:grid;gap:14px}
+.qq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px}
+.qq h3{font-size:1rem;font-weight:600}
+.qq .opts{display:grid;gap:6px}
+.qq .opts button{text-align:left;font:400 .93rem/1.45 var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 12px;cursor:pointer}
+.qq .opts button:hover:not(:disabled){border-color:var(--faint)}
+.qq .opts button:disabled{cursor:default}
+.qq .opts button.right{border-color:var(--ok);background:var(--ok-soft)}
+.qq .opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.qq .why{font-size:.9rem;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+.score{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+.score b{font:700 1.3rem var(--f-display)}
+
+/* ---------- glossary ---------- */
+dl.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px;margin:0}
+dl.gloss div{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+dl.gloss dt{font:600 .92rem var(--f-mono);color:var(--accent)}
+dl.gloss dd{margin:0;font-size:.92rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <nav class="crumbs" aria-label="Навігація">
+      <a href="../../index.html">AI Pages</a><span>/</span><a href="./index.html">Здоров’я</a><span>/</span><b>Печінка й алкоголь</b>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Перемкнути тему">Тема: авто</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Розділи"></nav>
+</header>
+
+<div class="wrap">
+  <aside class="rail" aria-label="Зміст">
+    <ol id="toc"></ol>
+  </aside>
+
+  <main>
+    <!-- ============ 1. WHAT ============ -->
+    <section id="what" data-title="Коротко">
+      <div class="hero">
+        <span class="eyebrow">Інтерактивний посібник</span>
+        <h1>Як печінка <em>розбирає</em> алкоголь</h1>
+        <p class="def">Для тіла алкоголь — не їжа і не напій, а <b>токсин, який треба прибрати</b>. Майже всю роботу робить печінка, а головний її інструмент — фермент <b>алкогольдегідрогеназа (ADH)</b>. Вона працює з постійною швидкістю, і її не можна «підігнати» ні кавою, ні салом, ні холодним душем. Закуска змінює інше: <i>як швидко</i> алкоголь доходить до печінки.</p>
+        <div class="facts">
+          <span>≈ 90% розбирає печінка</span>
+          <span>≈ 1 порція (10 г) за годину</span>
+          <span>2 ферменти: ADH → ALDH</span>
+          <span>проміжний продукт токсичніший за спирт</span>
+        </div>
+      </div>
+
+      <div class="prose"><p>Уявіть печінку як завод з переробки відходів із двома цехами, що стоять один за одним.</p></div>
+      <div class="analogy">
+        <div><span class="mono c-eth">етанол</span><b>Сировина</b><p>Спирт із чарки. Розчиняється у воді, тому розходиться по всьому тілу й доходить до мозку — звідси сп’яніння.</p></div>
+        <div><span class="mono c-eth">ADH</span><b>Цех №1: «ножиці»</b><p>Алкогольдегідрогеназа відщипує від спирту два атоми водню. Виходить ацетальдегід.</p></div>
+        <div><span class="mono c-ald">ацетальдегід</span><b>Небезпечний напівфабрикат</b><p>У рази токсичніший за сам спирт. Через нього червоніє обличчя, частково — похмілля.</p></div>
+        <div><span class="mono c-ace">ALDH → ацетат</span><b>Цех №2: знешкодження</b><p>Альдегіддегідрогеназа перетворює ацетальдегід на ацетат (як в оцті). Його тіло спалює до води й CO₂.</p></div>
+      </div>
+
+      <div class="note">
+        <b>Це освітня сторінка, а не медична порада.</b>
+        <span>Цифри тут — середні для дорослої здорової людини, у конкретної людини вони можуть відрізнятися в рази. Сторінка не каже, «коли вже можна за кермо»: після алкоголю за кермо не сідають. Вагітним, дітям, людям на ліках і з хворобами печінки — питання до лікаря, а не до калькулятора.</span>
+      </div>
+    </section>
+
+    <!-- ============ 2. JOURNEY ============ -->
+    <section id="journey" data-title="Шлях ковтка">
+      <div class="sec-head">
+        <span class="eyebrow">Ілюстрація</span>
+        <h2>Куди потрапляє ковток: від рота до печінки й мозку</h2>
+        <p class="lead">Натискайте кроки або «Далі». Сині крапки — молекули спирту; світиться орган, де вони зараз.</p>
+      </div>
+      <div class="lab">
+        <div class="steps-nav" id="jNav"></div>
+        <div class="journey">
+          <svg class="bodyfig" id="bodyFig" viewBox="0 0 300 470" role="img" aria-label="Схема тіла з органами травлення, печінкою, серцем і мозком">
+            <!-- body -->
+            <circle class="skin" cx="150" cy="62" r="46"/>
+            <rect class="skin" x="134" y="104" width="32" height="22"/>
+            <path class="skin" d="M70 140 Q70 120 100 120 L200 120 Q230 120 230 140 L238 410 Q238 440 205 440 L95 440 Q62 440 62 410 Z"/>
+            <!-- brain -->
+            <path class="org" id="o-brain" d="M112 58 Q110 26 150 24 Q190 26 188 58 Q186 74 168 72 Q150 80 132 72 Q114 74 112 58Z"/>
+            <!-- mouth -->
+            <path class="org" id="o-mouth" d="M136 88 Q150 98 164 88 Q150 92 136 88Z" style="stroke-width:3"/>
+            <!-- esophagus -->
+            <path class="vessel" id="o-eso" d="M150 92 L150 190 Q150 205 170 212"/>
+            <!-- heart -->
+            <path class="org" id="o-heart" d="M168 150 Q168 138 180 138 Q190 138 190 150 Q190 138 200 138 Q212 138 212 150 Q212 166 190 180 Q168 166 168 150Z"/>
+            <!-- liver (person's right = viewer's left) -->
+            <path class="org liver" id="o-liver" d="M82 205 Q84 182 118 180 Q162 178 168 196 Q170 210 150 222 Q128 236 104 238 Q84 236 82 205Z"/>
+            <!-- stomach -->
+            <path class="org" id="o-stomach" d="M170 206 Q196 196 212 214 Q222 236 206 258 Q190 276 172 266 Q186 252 184 236 Q182 222 168 222 Z"/>
+            <!-- intestine -->
+            <path class="org" id="o-gut" d="M104 290 Q104 272 150 272 Q196 272 196 290 L196 360 Q196 378 150 378 Q104 378 104 360 Z"/>
+            <path d="M118 296 Q150 286 182 296 M118 316 Q150 306 182 316 M118 336 Q150 326 182 336 M118 356 Q150 346 182 356" fill="none" stroke="var(--organ-line)" stroke-width="2"/>
+            <!-- portal vein -->
+            <path class="vessel" d="M140 278 Q128 256 126 234"/>
+            <!-- kidneys/lungs hint -->
+            <ellipse class="org" id="o-lungL" cx="112" cy="156" rx="22" ry="30" style="opacity:.55"/>
+            <ellipse class="org" id="o-lungR" cx="232" cy="156" rx="1" ry="1" style="opacity:0"/>
+            <!-- labels -->
+            <text class="lbl" x="150" y="16" text-anchor="middle">мозок</text>
+            <text class="lbl" x="226" y="150">серце</text>
+            <text class="lbl" x="14" y="210">печінка</text>
+            <text class="lbl" x="226" y="250">шлунок</text>
+            <text class="lbl" x="206" y="330">кишечник</text>
+            <text class="lbl" x="40" y="150">легені</text>
+            <!-- motion paths (invisible) -->
+            <path id="p0" d="M150 70 L150 92" fill="none"/>
+            <path id="p1" d="M150 92 L150 190 Q150 205 172 214 Q196 222 196 240 Q192 256 178 262" fill="none"/>
+            <path id="p2" d="M178 262 Q190 272 180 290 Q150 300 120 300 Q150 318 180 320 Q150 340 120 340 Q150 358 180 360" fill="none"/>
+            <path id="p3" d="M150 300 Q128 270 126 234 Q122 214 116 206" fill="none"/>
+            <path id="p4" d="M120 200 Q150 160 180 158 Q196 120 172 96 Q150 60 150 50" fill="none"/>
+            <path id="p5" d="M150 50 Q130 100 180 158 Q160 200 118 206 Q104 200 108 160" fill="none"/>
+            <g id="dots"></g>
+          </svg>
+          <div class="stepcard" id="jCard" aria-live="polite"></div>
+        </div>
+        <div class="stepbtns">
+          <button class="btn" type="button" id="jPrev">← Назад</button>
+          <button class="btn primary" type="button" id="jNext">Далі →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. FACTORY ============ -->
+    <section id="factory" data-title="Завод у клітині">
+      <div class="sec-head">
+        <span class="eyebrow">Лабораторія</span>
+        <h2>Клітина печінки як конвеєр: наливайте й дивіться, де затор</h2>
+        <p class="lead">Кожна кулька — «пачка» молекул. <b class="eth">Синя</b> — спирт, <b class="ald">помаранчева</b> — ацетальдегід, <b class="ace">зелена</b> — ацетат. Фіолетові жетони внизу — <b class="nad">NAD⁺</b>, «помічник», без якого жоден цех не працює: кожна операція забирає один жетон, а мітохондрії клітини повертають їх із постійною швидкістю.</p>
+      </div>
+      <div class="lab factory">
+        <div class="ctl">
+          <button class="btn primary" type="button" id="fPour">🍷 Налити порцію</button>
+          <button class="btn" type="button" id="fPause">⏸ Пауза</button>
+          <button class="btn" type="button" id="fReset">↺ Скинути</button>
+          <div class="ctl-g"><span>Швидкість показу</span><div class="seg" id="fSpeed"><button type="button" data-v="1" aria-pressed="true">×1</button><button type="button" data-v="3">×3</button></div></div>
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="fAldh"> Повільний варіант ALDH2 («азійське почервоніння»)</label>
+          <label><input type="checkbox" id="fCyp"> Печінка людини, що п’є регулярно (вмикається CYP2E1)</label>
+        </div>
+        <div class="scroll"><svg id="fSvg" viewBox="0 0 720 320" role="img" aria-label="Конвеєр: кров зі спиртом, фермент ADH, ацетальдегід, фермент ALDH, ацетат на вихід">
+          <path class="pipe" d="M170 155 L290 155 M450 155 L570 155"/>
+          <rect class="zone" x="10" y="60" width="160" height="190" rx="14"/>
+          <text class="zone-t" x="20" y="52">КРОВ: СПИРТ ЧЕКАЄ</text>
+          <rect class="zone" x="290" y="60" width="160" height="190" rx="14"/>
+          <text class="zone-t" x="300" y="52">АЦЕТАЛЬДЕГІД</text>
+          <rect class="zone" x="570" y="60" width="140" height="190" rx="14"/>
+          <text class="zone-t" x="580" y="52">АЦЕТАТ → ЕНЕРГІЯ</text>
+          <text class="st-sub" x="640" y="240" text-anchor="middle">CO₂ + вода</text>
+          <!-- ADH station -->
+          <g class="chomp" id="stADH">
+            <path class="st-body" d="M230 155 L198 136 A36 36 0 1 1 198 174 Z" fill="var(--eth)"/>
+            <text class="st-t" x="246" y="160" text-anchor="middle">ADH</text>
+          </g>
+          <text class="st-sub" x="230" y="208" text-anchor="middle">цех №1</text>
+          <!-- ALDH station -->
+          <g class="chomp" id="stALDH">
+            <path class="st-body" d="M510 155 L478 136 A36 36 0 1 1 478 174 Z" fill="var(--ald)"/>
+            <text class="st-t" x="526" y="160" text-anchor="middle">ALDH</text>
+          </g>
+          <text class="st-sub" x="510" y="208" text-anchor="middle">цех №2</text>
+          <!-- CYP -->
+          <g id="stCYP" opacity=".2">
+            <rect x="196" y="72" width="68" height="30" rx="8" fill="var(--warn)"/>
+            <text class="st-t" x="230" y="92" text-anchor="middle" style="font-size:11px">CYP2E1</text>
+          </g>
+          <text class="st-sub" x="230" y="64" text-anchor="middle" id="cypT" opacity=".2">запасний цех</text>
+          <!-- NAD pool -->
+          <text class="zone-t" x="10" y="292">NAD⁺</text>
+          <g id="nadPool"></g>
+          <text class="st-sub" x="420" y="296" id="nadT"></text>
+          <g id="mols"></g>
+        </svg></div>
+        <div class="meters">
+          <div class="meter"><label>Спирт у крові → мозок <b id="mE">0</b></label><div class="track"><div class="fill" id="bE" style="background:var(--eth)"></div></div></div>
+          <div class="meter"><label>Ацетальдегід (токсин) <b id="mA">0</b></label><div class="track"><div class="fill" id="bA" style="background:var(--ald)"></div></div></div>
+          <div class="meter"><label>Перероблено до кінця <b id="mC">0</b></label><div class="track"><div class="fill" id="bC" style="background:var(--ace)"></div></div></div>
+        </div>
+        <div class="status" id="fStatus" aria-live="polite"></div>
+        <p class="small">Модель умовна: одна кулька — не одна молекула, а секунда анімації — не хвилина в тілі. Співвідношення швидкостей підібрані так, щоб показати головне: ADH працює з постійною швидкістю, і все, що прийшло понад неї, просто чекає в крові.</p>
+      </div>
+      <div class="grid3">
+        <div class="cell eth"><h3>Чому швидкість постійна</h3><p>Ферменту ADH у печінці небагато, і вже після першої порції він працює на максимумі. Далі він як каса з однією касиркою: черга може бути хоч до дверей, а обслуговують з тією ж швидкістю.</p></div>
+        <div class="cell nad"><h3>Справжнє вузьке місце — NAD⁺</h3><p>Обидва цехи потребують «помічника» NAD⁺. Поки клітина відновлює його, робота стоїть. Тому печінка не може просто «працювати швидше», навіть якщо дуже треба.</p></div>
+        <div class="cell ald"><h3>Коли другий цех повільний</h3><p>Увімкніть «повільний ALDH2»: ацетальдегід накопичується, звідси почервоніння, серцебиття, нудота. Так у багатьох людей зі Східної Азії. Ліки на кшталт дисульфіраму роблять те саме навмисно.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. ADH ============ -->
+    <section id="adh" data-title="Що таке ADH">
+      <div class="sec-head">
+        <span class="eyebrow">Звідки береться фермент</span>
+        <h2>Алкогольдегідрогеназа: «ножиці» з цинком усередині</h2>
+        <p class="lead">Хімія без страху: три кроки від спирту до води й вуглекислого газу. Атоми: <b>чорні</b> — вуглець, <b style="color:#d6423a">червоні</b> — кисень, білі — водень.</p>
+      </div>
+      <div class="lab chem">
+        <div class="seg" id="cStep"><button type="button" data-v="0" aria-pressed="true">0. Етанол</button><button type="button" data-v="1">1. ADH</button><button type="button" data-v="2">2. ALDH</button><button type="button" data-v="3">3. Енергія</button></div>
+        <svg id="chemSvg" viewBox="0 0 640 260" role="img" aria-label="Перетворення молекули етанолу на ацетальдегід і ацетат"></svg>
+        <div class="stepcard" id="cCard" style="min-height:120px" aria-live="polite"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="cell hot"><h3>Хто її робить</h3><p>Це білок. Клітини печінки (гепатоцити) самі збирають його з амінокислот за «рецептом» із ДНК — генів <b>ADH1A, ADH1B, ADH1C</b> та інших на 4-й хромосомі. Щоб працювати, ферменту потрібен атом <b>цинку</b> й помічник <b>NAD⁺</b>, який тіло робить із вітаміну B3 (ніацину).</p></div>
+        <div class="cell hot"><h3>Навіщо вона, якщо ми не п’ємо</h3><p>Трохи спирту в тілі є завжди: його виробляють бактерії кишечника, він є в перестиглих фруктах і кефірі. Крім того, ферменти цієї родини працюють з іншими речовинами — наприклад, з вітаміном A (ретинолом) і деякими жирами.</p></div>
+        <div class="cell hot"><h3>Подарунок від предків</h3><p>Приблизно 10 мільйонів років тому у спільних предків людей і великих мавп з’явилася мутація ферменту ADH4, яка зробила його приблизно в 40 разів ефективнішим щодо етанолу. Гіпотеза: так вигравали ті, хто міг їсти бродячі фрукти з землі.</p></div>
+        <div class="cell hot"><h3>Не тільки печінка</h3><p>Трохи ADH є в слизовій шлунку. Вона «відкушує» частину спирту ще до крові, особливо коли шлунок зайнятий їжею. У жінок шлункової ADH зазвичай менше — одна з причин, чому та сама чарка діє сильніше.</p></div>
+      </div>
+
+      <div class="sec-head" style="margin-top:6px"><h3>Чому в людей усе по-різному</h3></div>
+      <div class="people" id="people"></div>
+    </section>
+
+    <!-- ============ 5. TIME ============ -->
+    <section id="time" data-title="Скільки часу">
+      <div class="sec-head">
+        <span class="eyebrow">Прогноз</span>
+        <h2>Скільки годин печінка розбиратиметься з випитим</h2>
+        <p class="lead">Головне правило просте: печінка дорослої людини прибирає приблизно <b>0,1 г спирту на кілограм ваги за годину</b>. Для людини 70 кг це близько 7 г, менше ніж одна порція. Але в різних людей ця швидкість відрізняється приблизно вдвічі, тому прогноз — завжди діапазон.</p>
+      </div>
+      <div class="lab">
+        <div class="lab-head"><span class="eyebrow">Що випито</span><button class="btn" type="button" id="tClear">Очистити</button></div>
+        <div class="drinks" id="drinks"></div>
+        <div class="sliders">
+          <div class="sl"><label for="tW">Вага <b id="tWv">75 кг</b></label><input type="range" id="tW" min="45" max="130" step="1" value="75"></div>
+          <div class="ctl-g"><span>Шлунок</span><div class="seg" id="tFood"><button type="button" data-v="0">Порожній</button><button type="button" data-v="1" aria-pressed="true">Перекусив(ла)</button><button type="button" data-v="2">Ситно поїв(ла)</button></div></div>
+          <div class="sl"><label for="tStart">Почали о <b id="tStartV">19:00</b></label><input type="range" id="tStart" min="0" max="47" step="1" value="38"></div>
+          <div class="sl"><label for="tDur">Пили протягом <b id="tDurV">3 год</b></label><input type="range" id="tDur" min="0" max="8" step="0.5" value="3"></div>
+        </div>
+        <div class="calc-out" id="tOut"></div>
+        <div class="tl" id="tl"></div>
+        <div class="legend">
+          <span><i style="background:var(--eth)"></i>всмоктування</span>
+          <span><i style="background:var(--accent-strong)"></i>печінка працює (точно)</span>
+          <span><i style="background:repeating-linear-gradient(45deg,var(--accent-strong) 0 4px,transparent 4px 8px)"></i>може ще тривати</span>
+          <span><i style="background:var(--warn)"></i>«хвіст»: недосип, зневоднення, ацетальдегід</span>
+        </div>
+        <div class="status warn" id="tNote"></div>
+      </div>
+
+      <div class="sec-head"><h3>Скільки триває кожен етап</h3></div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Етап</th><th>Скільки часу</th><th>Що відбувається</th></tr></thead>
+          <tbody>
+            <tr><td>Перші відчуття</td><td class="num">5–15 хв</td><td>Перші молекули всмоктуються ще в шлунку й доходять до мозку з кров’ю за хвилину.</td></tr>
+            <tr><td>Пік у крові</td><td class="num">30–45 хв натщесерце<br>1–2 год після їжі</td><td>Поки шлунок випускає вміст у кишечник, рівень росте. Їжа тримає «клапан» шлунка закритим довше.</td></tr>
+            <tr><td>Печінка на максимумі</td><td class="num">від першої порції</td><td>ADH насичується дуже швидко, далі працює рівно: ≈ 0,1 г/кг за годину (у різних людей приблизно 0,07–0,15).</td></tr>
+            <tr><td>Одна порція (10 г)</td><td class="num">≈ 1–2 год</td><td>Келих вина 100 мл, пиво 0,25 л або 30 мл міцного. Для легшої людини — довше.</td></tr>
+            <tr><td>Ацетальдегід</td><td class="num">поки працює ADH + ще трохи</td><td>Зазвичай не накопичується, якщо ALDH працює нормально. З повільним ALDH2 — накопичується.</td></tr>
+            <tr><td>Похмілля</td><td class="num">до 24 год</td><td>Найгірше — коли спирту в крові вже майже немає. Зневоднення, поганий сон, запалення, низький цукор.</td></tr>
+            <tr><td>Печінка «відходить»</td><td class="num">кілька днів</td><td>Запаси глікогену, баланс NAD⁺, жир у клітинах повертаються до норми. Тому лікарі радять кілька днів без алкоголю на тиждень.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 6. SNACKS ============ -->
+    <section id="snacks" data-title="Закуски">
+      <div class="sec-head">
+        <span class="eyebrow">Лабораторія</span>
+        <h2>Сало, огірок чи шашлик: що закуска справді робить</h2>
+        <p class="lead">Оберіть закуску. Пунктир — та сама кількість натщесерце, суцільна лінія — з вашою закускою. Важливо: закуска <b>не розщеплює</b> алкоголь. Вона тримає його довше в шлунку, тому пік нижчий і пізніший, а частину встигає «відкусити» шлункова ADH.</p>
+      </div>
+      <div class="lab">
+        <div class="snacks" id="snackList"></div>
+        <div class="ctl">
+          <div class="ctl-g"><span>Скільки порцій</span><div class="seg" id="sDose"><button type="button" data-v="1">1</button><button type="button" data-v="2" aria-pressed="true">2</button><button type="button" data-v="3">3</button></div></div>
+        </div>
+        <div class="chart-wrap" id="sChart"></div>
+        <div class="legend"><span><i style="height:2px;background:var(--faint)"></i>натщесерце</span><span><i style="height:3px;background:var(--accent-strong)"></i>з обраною закускою</span><span class="small">Відносні одиниці: 100 = пік натщесерце для 2 порцій. Модель ілюстративна.</span></div>
+        <div class="verdict-row" id="sTags"></div>
+        <div class="snack-info" id="sInfo"></div>
+      </div>
+    </section>
+
+    <!-- ============ 7. OVERLOAD ============ -->
+    <section id="overload" data-title="Поки печінка зайнята">
+      <div class="sec-head">
+        <span class="eyebrow">Побічні ефекти</span>
+        <h2>Що ще ламається, поки печінка розбирає алкоголь</h2>
+        <p class="lead">Поки йде переробка, клітина печінки витрачає NAD⁺ на алкоголь, і на інші справи його бракує. Звідси більшість «дивних» ефектів.</p>
+      </div>
+      <div class="grid2">
+        <div class="cell nad"><h3>🍬 Падає цукор у крові</h3><p>Між їжею печінка сама робить глюкозу. Для цього теж потрібен NAD⁺, а він зайнятий. Натщесерце цукор може впасти: слабкість, тремтіння, «вовчий апетит» уночі. Для дітей і людей з діабетом це небезпечно.</p></div>
+        <div class="cell ald"><h3>🧈 Жир осідає в печінці</h3><p>Поки є алкоголь, печінка «спалює» його першочергово, а жир із закуски відкладає на потім. Регулярно — і з’являється жирова печінка. Хороша новина: на ранній стадії це оборотно за кілька тижнів без алкоголю.</p></div>
+        <div class="cell eth"><h3>💧 Більше ходиш у туалет</h3><p>Кумедний збіг: є ще одне «ADH» — <b>антидіуретичний гормон</b> (вазопресин), який утримує воду. Алкоголь пригнічує його, тому нирки виводять більше води. Звідси спрага й сухість зранку.</p></div>
+        <div class="cell risk"><h3>☠️ Ацетальдегід шкодить клітинам</h3><p>Він хімічно активний: пошкоджує білки й ДНК. ВООЗ відносить ацетальдегід, пов’язаний зі вживанням алкоголю, до канцерогенів. Найбільше дістається тим, у кого ALDH2 працює повільно.</p></div>
+        <div class="cell risk"><h3>💊 Ліки й алкоголь</h3><p>Регулярне вживання вмикає запасний цех CYP2E1, а він переробляє й деякі ліки, зокрема парацетамол, у токсичніші речовини. Деякі антибіотики блокують ALDH. Про сумісність конкретних ліків — питання до лікаря чи фармацевта.</p></div>
+        <div class="cell good"><h3>🌙 Сон гірший, ніж здається</h3><p>Заснути легше, але друга половина ночі неглибока й уривчаста. Тому зранку втома, навіть якщо спирт уже вийшов.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 8. MYTHS ============ -->
+    <section id="myths" data-title="Міфи">
+      <div class="sec-head">
+        <span class="eyebrow">Перевертайте картки</span>
+        <h2>Народні способи: що працює, а що — ні</h2>
+      </div>
+      <div class="myths" id="mythList"></div>
+    </section>
+
+    <!-- ============ 9. QUIZ ============ -->
+    <section id="quiz" data-title="Перевір себе">
+      <div class="sec-head">
+        <span class="eyebrow">Тест</span>
+        <h2>8 питань: чи зрозуміло, як працює печінка</h2>
+      </div>
+      <div class="quiz" id="quizBox"></div>
+      <div class="score" id="score"></div>
+    </section>
+
+    <!-- ============ 10. GLOSSARY ============ -->
+    <section id="gloss" data-title="Словник">
+      <div class="sec-head">
+        <span class="eyebrow">Терміни</span>
+        <h2>Словник</h2>
+      </div>
+      <dl class="gloss">
+        <div><dt>Етанол</dt><dd>Етиловий спирт, C₂H₅OH. Той самий у пиві, вині й горілці — різниця лише в концентрації.</dd></div>
+        <div><dt>ADH, алкогольдегідрогеназа</dt><dd>Фермент печінки (і трохи шлунка), який перетворює етанол на ацетальдегід. Працює з цинком і NAD⁺.</dd></div>
+        <div><dt>Ацетальдегід</dt><dd>Проміжний продукт, токсичніший за спирт. Відповідає за почервоніння й частину похмілля.</dd></div>
+        <div><dt>ALDH, ALDH2</dt><dd>Альдегіддегідрогеназа: перетворює ацетальдегід на ацетат. ALDH2 — головна її форма в мітохондріях.</dd></div>
+        <div><dt>Ацетат</dt><dd>Сіль оцтової кислоти. Нешкідливий, розноситься кров’ю, м’язи й серце спалюють його для енергії.</dd></div>
+        <div><dt>NAD⁺ / NADH</dt><dd>Молекула-«помічник» із вітаміну B3. Забирає атоми водню й стає NADH; мітохондрії повертають її назад.</dd></div>
+        <div><dt>CYP2E1</dt><dd>Запасна система печінки. Вмикається при регулярному вживанні, дає вільні радикали, змінює дію деяких ліків.</dd></div>
+        <div><dt>Гепатоцит</dt><dd>Основна клітина печінки. У ній і стоять обидва «цехи».</dd></div>
+        <div><dt>Пілорус</dt><dd>«Клапан» між шлунком і кишечником. Їжа тримає його закритим довше — тому закуска сповільнює всмоктування.</dd></div>
+        <div><dt>Ефект першого проходження</dt><dd>Частина спирту розщеплюється в шлунку й печінці ще до того, як потрапить у загальний кровотік.</dd></div>
+        <div><dt>Стандартна порція</dt><dd>≈ 10 г чистого спирту: 250 мл пива 5%, 100 мл вина 12% або 30 мл напою 40%.</dd></div>
+        <div><dt>Вазопресин (теж ADH)</dt><dd>Антидіуретичний гормон, що утримує воду в тілі. Алкоголь його пригнічує — звідси часті походи в туалет.</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>© <span id="year"></span> AI Pages · Освітній матеріал, не замінює консультацію лікаря.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs){ var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function css(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nf = function(n, d){ return n.toLocaleString("uk-UA", {maximumFractionDigits: d == null ? 1 : d}); };
+  $("#year").textContent = new Date().getFullYear();
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement, themeBtn = $("#themeBtn");
+  var modes = ["auto", "light", "dark"], names = {auto: "авто", light: "світла", dark: "темна"};
+  var mode = "auto";
+  try { mode = localStorage.getItem("liver-theme") || "auto"; } catch (e) {}
+  var onTheme = [];
+  function applyTheme(){
+    if (mode === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    themeBtn.textContent = "Тема: " + names[mode];
+    onTheme.forEach(function(f){ f(); });
+  }
+  themeBtn.addEventListener("click", function(){
+    mode = modes[(modes.indexOf(mode) + 1) % 3];
+    try { localStorage.setItem("liver-theme", mode); } catch (e) {}
+    applyTheme();
+  });
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    var mqf = function(){ if (mode === "auto") onTheme.forEach(function(f){ f(); }); };
+    if (mq.addEventListener) mq.addEventListener("change", mqf); else if (mq.addListener) mq.addListener(mqf);
+  }
+
+  /* ---------- TOC + scrollspy ---------- */
+  var secs = $$("main > section[data-title]");
+  var toc = $("#toc"), chips = $("#chips");
+  secs.forEach(function(s){
+    var li = document.createElement("li");
+    li.innerHTML = '<a href="#' + s.id + '">' + s.dataset.title + "</a>";
+    toc.appendChild(li);
+    var c = document.createElement("a");
+    c.href = "#" + s.id; c.textContent = s.dataset.title;
+    chips.appendChild(c);
+  });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        $$("#toc a, #chips a").forEach(function(a){
+          var on = a.getAttribute("href") === "#" + id;
+          a.classList.toggle("on", on);
+          if (on && a.parentNode === chips && chips.scrollWidth > chips.clientWidth) chips.scrollTo({left: a.offsetLeft - 16, behavior: "smooth"});
+        });
+      });
+    }, {rootMargin: "-30% 0px -60% 0px"});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+
+  function bindSeg(el, cb){
+    $$("button", el).forEach(function(b){
+      b.addEventListener("click", function(){
+        $$("button", el).forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        cb(b.dataset.v);
+      });
+    });
+  }
+
+  /* ============ JOURNEY ============ */
+  var J = [
+    {t: "Рот і стравохід", o: ["o-mouth"], p: "p0", txt: "У роті всмоктується зовсім трохи, а основне просто прокочується вниз. Міцні напої обпікають слизову — тому їх і «закушують».", big: [["≈ 0%", "всмоктується"], ["секунди", "до шлунка"]]},
+    {t: "Шлунок", o: ["o-stomach"], p: "p1", txt: "Тут усмоктується до п’ятої частини спирту. Шлункова ADH «відкушує» ще трохи — це перша лінія оборони. Якщо в шлунку їжа, клапан на виході закритий довше, і спирт затримується тут.", big: [["≈ 20%", "всмоктується тут"], ["до 2 год", "якщо поїли"]]},
+    {t: "Тонкий кишечник", o: ["o-gut"], p: "p2", txt: "Головні ворота: величезна площа ворсинок, і спирт проходить у кров дуже швидко. Тому все вирішує, як швидко шлунок «відпускає» вміст далі.", big: [["≈ 80%", "всмоктується тут"], ["хвилини", "після шлунка"]]},
+    {t: "Ворітна вена → печінка", o: ["o-liver"], p: "p3", txt: "Уся кров від кишечника спершу йде в печінку — як митниця на кордоні. Печінка одразу розбирає частину, але всю чарку за один прохід не встигає.", big: [["1-й прохід", "ефект першого проходження"], ["≈ 1,5 л/хв", "крові через печінку"]]},
+    {t: "Серце → усе тіло → мозок", o: ["o-heart", "o-brain"], p: "p4", txt: "Решта спирту розходиться з кров’ю по всьому тілу. Він розчиняється у воді, тому потрапляє скрізь, де є вода, і легко проходить у мозок. Звідси розслабленість, сміливість і гірша координація.", big: [["≈ 1 хв", "кров’ю до мозку"], ["скрізь", "де є вода"]]},
+    {t: "Коло за колом", o: ["o-liver", "o-lungL"], p: "p5", txt: "Кров знову й знову проходить через печінку, і та щоразу прибирає ще порцію. Близько 90% спирту розбирає печінка, решта виходить з видихом (на цьому працює алкотестер), сечею й потом.", big: [["≈ 90%", "розбирає печінка"], ["≈ 2–10%", "видих, сеча, піт"]]}
+  ];
+  var jStep = 0, jNav = $("#jNav"), jCard = $("#jCard"), dotsG = $("#dots"), jDots = [];
+  J.forEach(function(s, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = (i + 1) + ". " + s.t;
+    b.addEventListener("click", function(){ setJ(i); });
+    jNav.appendChild(b);
+  });
+  for (var di = 0; di < 7; di++) { var c = svgEl("circle", {r: 4.5, class: "dot"}); dotsG.appendChild(c); jDots.push(c); }
+  function setJ(i){
+    jStep = Math.max(0, Math.min(J.length - 1, i));
+    var s = J[jStep];
+    $$("button", jNav).forEach(function(b, k){ b.setAttribute("aria-pressed", k === jStep ? "true" : "false"); });
+    $$("#bodyFig .org").forEach(function(o){ o.classList.toggle("on", s.o.indexOf(o.id) >= 0); });
+    jCard.innerHTML = '<span class="eyebrow">Крок ' + (jStep + 1) + " з " + J.length + "</span><h3>" + s.t + "</h3><p>" + s.txt + '</p><div class="big">' + s.big.map(function(x){ return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("") + "</div>";
+    $("#jPrev").disabled = jStep === 0;
+    $("#jNext").textContent = jStep === J.length - 1 ? "Спочатку ↺" : "Далі →";
+  }
+  $("#jPrev").addEventListener("click", function(){ setJ(jStep - 1); });
+  $("#jNext").addEventListener("click", function(){ setJ(jStep === J.length - 1 ? 0 : jStep + 1); });
+  setJ(0);
+  var jT0 = performance.now();
+  function jTick(now){
+    var path = document.getElementById(J[jStep].p), L = path.getTotalLength();
+    var t = (now - jT0) / 2600;
+    jDots.forEach(function(d, k){
+      var f = ((t + k / jDots.length) % 1);
+      var pt = path.getPointAtLength(f * L);
+      d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y);
+      d.setAttribute("opacity", Math.min(1, Math.min(f, 1 - f) * 6).toFixed(2));
+    });
+    if (!reduce) requestAnimationFrame(jTick);
+  }
+  requestAnimationFrame(jTick);
+
+  /* ============ FACTORY ============ */
+  var fSvg = $("#fSvg"), molG = $("#mols"), nadG = $("#nadPool");
+  var Z = {E: {x: 10, y: 60, w: 160, h: 190}, A: {x: 290, y: 60, w: 160, h: 190}};
+  var ST = {ADH: {x: 230, y: 155}, ALDH: {x: 510, y: 155}, CYP: {x: 230, y: 87}};
+  var NADMAX = 12;
+  var F;
+  function fInit(){
+    molG.innerHTML = "";
+    F = {mols: [], nad: NADMAX, run: true, speed: 1, acc: {adh: 0, aldh: 0, nad: 0, cyp: 0}, done: 0, poured: 0, peakA: 0};
+    $("#fPause").textContent = "⏸ Пауза";
+    $$("button", $("#fSpeed")).forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.v === "1" ? "true" : "false"); });
+  }
+  var NADC = [];
+  for (var ni = 0; ni < NADMAX; ni++) {
+    var nc = svgEl("circle", {cx: 64 + ni * 26, cy: 288, r: 9, "stroke-width": 2});
+    nadG.appendChild(nc); NADC.push(nc);
+  }
+  var colors = {};
+  function readColors(){ colors = {E: css("--eth"), A: css("--ald"), C: css("--ace"), N: css("--nad"), line: css("--line")}; }
+  readColors(); onTheme.push(function(){ readColors(); F.mols.forEach(function(m){ m.el.setAttribute("fill", colors[m.type]); }); });
+  function addMol(type, x, y, zone, path){
+    var el = svgEl("circle", {r: 8, cx: x, cy: y, fill: colors[type], class: "mol", stroke: "rgba(0,0,0,.15)", "stroke-width": 1});
+    molG.appendChild(el);
+    var m = {type: type, x: x, y: y, zone: zone, path: path || [], el: el, state: path && path.length ? "move" : "queue", age: 0};
+    F.mols.push(m); return m;
+  }
+  function pour(){
+    for (var i = 0; i < 10; i++) {
+      addMol("E", -10 - Math.random() * 40, 90 + Math.random() * 130, "E", [{x: 90, y: 150}]);
+    }
+    F.poured += 10;
+  }
+  function slot(zone, i){
+    var z = Z[zone], cols = 6;
+    return {x: z.x + 22 + (i % cols) * 23, y: z.y + z.h - 18 - Math.floor(i / cols) * 22};
+  }
+  function chomp(id){ var g = document.getElementById(id); g.classList.remove("go"); void g.getBBox(); g.classList.add("go"); }
+  function queueOf(zone){ return F.mols.filter(function(m){ return m.state === "queue" && m.zone === zone; }); }
+  var last = performance.now();
+  function fTick(now){
+    // fixed small sub-steps, so a throttled/background tab still advances at real speed
+    var total = Math.min(0.5, (now - last) / 1000); last = now;
+    for (var rem = total; rem > 1e-6; rem -= 0.04) {
+    var dt = Math.min(0.04, rem);
+    if (F.run) {
+      var sp = F.speed, d = dt * sp;
+      var aldhWeak = $("#fAldh").checked, cyp = $("#fCyp").checked;
+      F.acc.adh = Math.min(1.5, F.acc.adh + d * 1.2);
+      F.acc.aldh = Math.min(1.5, F.acc.aldh + d * (aldhWeak ? 0.22 : 1.5));
+      F.acc.nad += d * 1.6;
+      F.acc.cyp = cyp ? Math.min(1.5, F.acc.cyp + d * 0.55) : 0;
+      while (F.acc.nad >= 1) { F.acc.nad -= 1; if (F.nad < NADMAX) F.nad++; }
+      var qE = queueOf("E"), qA = queueOf("A");
+      if (F.acc.adh >= 1 && qE.length && F.nad > 0) {
+        F.acc.adh -= 1; F.nad--;
+        var m = qE[0]; m.state = "move"; m.path = [{x: ST.ADH.x, y: ST.ADH.y, conv: "A", ch: "stADH"}, {x: 300, y: 155, zone: "A"}];
+        qE.shift();
+      }
+      if (F.acc.cyp >= 1 && qE.length) {
+        F.acc.cyp -= 1;
+        var mc = qE[0]; mc.state = "move"; mc.path = [{x: ST.CYP.x, y: ST.CYP.y, conv: "A"}, {x: 300, y: 155, zone: "A"}];
+        qE.shift();
+      }
+      if (F.acc.aldh >= 1 && qA.length && F.nad > 0) {
+        F.acc.aldh -= 1; F.nad--;
+        var ma = qA[0]; ma.state = "move"; ma.path = [{x: ST.ALDH.x, y: ST.ALDH.y, conv: "C", ch: "stALDH"}, {x: 600 + Math.random() * 80, y: 80 + Math.random() * 140, exit: true}];
+      }
+      F.mols.forEach(function(m){
+        if (m.state === "move" && m.path.length) {
+          var tg = m.path[0], dx = tg.x - m.x, dy = tg.y - m.y, dist = Math.hypot(dx, dy), step = 260 * dt * Math.max(1, sp * .7);
+          if (dist <= step) {
+            m.x = tg.x; m.y = tg.y; m.path.shift();
+            if (tg.conv) { m.type = tg.conv; m.el.setAttribute("fill", colors[m.type]); if (tg.ch) chomp(tg.ch); }
+            if (tg.zone) { m.zone = tg.zone; m.state = "queue"; }
+            if (tg.exit) { m.state = "exit"; F.done++; }
+            if (!m.path.length && m.state === "move") { m.state = "queue"; }
+          } else { m.x += dx / dist * step; m.y += dy / dist * step; }
+        } else if (m.state === "exit") {
+          m.age += dt; m.el.setAttribute("opacity", Math.max(0, 1 - m.age / 1.4).toFixed(2));
+        }
+      });
+      ["E", "A"].forEach(function(z){
+        queueOf(z).forEach(function(m, i){
+          var s = slot(z, Math.min(i, 47));
+          m.x += (s.x - m.x) * Math.min(1, dt * 8); m.y += (s.y - m.y) * Math.min(1, dt * 8);
+        });
+      });
+      F.mols = F.mols.filter(function(m){ if (m.state === "exit" && m.age > 1.4) { m.el.remove(); return false; } return true; });
+    }
+    }
+    F.mols.forEach(function(m){ m.el.setAttribute("cx", m.x.toFixed(1)); m.el.setAttribute("cy", m.y.toFixed(1)); });
+    NADC.forEach(function(c, i){
+      var on = i < F.nad;
+      c.setAttribute("fill", on ? colors.N : "none"); c.setAttribute("stroke", colors.N); c.setAttribute("opacity", on ? 1 : .45);
+    });
+    $("#nadT").textContent = "вільних помічників: " + F.nad + " з " + NADMAX;
+    var cyp = $("#fCyp").checked;
+    $("#stCYP").setAttribute("opacity", cyp ? 1 : .2); $("#cypT").setAttribute("opacity", cyp ? 1 : .2);
+    fMeters();
+    requestAnimationFrame(fTick);
+  }
+  var lastStatus = "";
+  function fMeters(){
+    var nE = F.mols.filter(function(m){ return m.type === "E"; }).length;
+    var nA = F.mols.filter(function(m){ return m.type === "A"; }).length;
+    F.peakA = Math.max(F.peakA, nA);
+    $("#mE").textContent = nE; $("#mA").textContent = nA; $("#mC").textContent = F.done + " з " + F.poured;
+    $("#bE").style.width = Math.min(100, nE / 40 * 100) + "%";
+    $("#bA").style.width = Math.min(100, nA / 20 * 100) + "%";
+    $("#bC").style.width = (F.poured ? F.done / F.poured * 100 : 0) + "%";
+    var cls = "", msg;
+    if (!F.poured) msg = "Конвеєр порожній. Натисніть «Налити порцію» — і подивіться, як ADH забирає молекули по одній.";
+    else if (nE === 0 && nA === 0) { cls = "ok"; msg = "Усе перероблено. Зверніть увагу: швидкість була та сама, скільки б ви не налили — просто черга довше розходилась."; }
+    else if (nA >= 8) { cls = "bad"; msg = "Ацетальдегід накопичується: другий цех не встигає. У людини це почервоніння, серцебиття, нудота."; }
+    else if (nE > 22) { cls = "bad"; msg = "Велика черга: печінка вже на максимумі, а спирт усе приходить. Решта кружляє в крові й діє на мозок."; }
+    else if (nE > 12) { cls = "warn"; msg = "Черга росте. ADH не пришвидшується — нові порції просто стають у кінець черги."; }
+    else { cls = "ok"; msg = "Печінка справляється: черга маленька, ацетальдегід одразу йде в другий цех."; }
+    if (F.nad <= 1 && nE > 0) msg += " Помічників NAD⁺ майже немає — цехи чекають, поки мітохондрії їх повернуть.";
+    if (msg !== lastStatus) { lastStatus = msg; var s = $("#fStatus"); s.className = "status " + cls; s.textContent = msg; }
+  }
+  $("#fPour").addEventListener("click", pour);
+  $("#fPause").addEventListener("click", function(){ F.run = !F.run; this.textContent = F.run ? "⏸ Пауза" : "▶ Далі"; });
+  $("#fReset").addEventListener("click", fInit);
+  bindSeg($("#fSpeed"), function(v){ F.speed = +v; });
+  fInit();
+  requestAnimationFrame(fTick);
+
+  /* ============ CHEMISTRY ============ */
+  var chem = $("#chemSvg");
+  // atoms: id -> positions per state [s0,s1,s2,s3]; null = hidden
+  var A = {
+    C1: {t: "C", p: [[200, 130], [200, 130], [200, 130], [200, 130]]},
+    C2: {t: "C", p: [[270, 130], [270, 130], [270, 130], [270, 130]]},
+    O1: {t: "O", p: [[340, 130], [330, 100], [330, 100], [330, 100]]},
+    Ho: {t: "H", p: [[385, 130], [520, 70], [520, 70], [520, 70]]},
+    Hc: {t: "H", p: [[270, 80], [550, 70], [550, 70], [550, 70]]},
+    Hc2: {t: "H", p: [[270, 180], [270, 180], [600, 70], [600, 70]]},
+    O2: {t: "O", p: [null, null, [330, 165], [330, 165]]},
+    Hw: {t: "H", p: [null, null, [575, 70], [575, 70]]},
+    H1: {t: "H", p: [[150, 130], [150, 130], [150, 130], [150, 130]]},
+    H2: {t: "H", p: [[200, 80], [200, 80], [200, 80], [200, 80]]},
+    H3: {t: "H", p: [[200, 180], [200, 180], [200, 180], [200, 180]]}
+  };
+  var BONDS = [
+    ["C1", "C2", [1, 1, 1, 0]], ["C2", "O1", [1, 2, 2, 0]], ["O1", "Ho", [1, 0, 0, 0]], ["C2", "Hc", [1, 0, 0, 0]], ["C2", "Hc2", [1, 1, 0, 0]],
+    ["C2", "O2", [0, 0, 1, 0]], ["C1", "H1", [1, 1, 1, 0]], ["C1", "H2", [1, 1, 1, 0]], ["C1", "H3", [1, 1, 1, 0]]
+  ];
+  var CS = [
+    {name: "Етанол", f: "C₂H₅OH", col: "--eth", h: "Етанол — молекула спирту", p: "Два атоми вуглецю, кисень і шість атомів водню. Маленька, розчиняється і у воді, і в жирах — тому так легко проникає в мозок."},
+    {name: "Ацетальдегід", f: "CH₃CHO", col: "--ald", h: "Крок 1. ADH відщипує два атоми водню", p: "Фермент тримає молекулу біля атома цинку й забирає два водні: один від кисню, один від вуглецю. Їх ловить помічник NAD⁺ і стає NADH. Між вуглецем і киснем з’являється подвійний зв’язок — це ацетальдегід, токсичний і реакційний."},
+    {name: "Ацетат", f: "CH₃COO⁻", col: "--ace", h: "Крок 2. ALDH додає кисень", p: "Альдегіддегідрогеназа (переважно ALDH2 у мітохондріях) бере кисень із води й ще один водень віддає NAD⁺. Виходить ацетат — те саме, що в оцті. Він уже нешкідливий."},
+    {name: "CO₂ + вода + енергія", f: "≈ 7 ккал / г спирту", col: "--ace", h: "Крок 3. Ацетат спалюється", p: "Ацетат виходить у кров, і м’язи, серце й мозок спалюють його в мітохондріях до вуглекислого газу й води. Це ≈ 7 ккал на грам спирту — майже як жир. Тому алкоголь калорійний, але це «порожні» калорії."}
+  ];
+  var cState = 0, atomEls = {}, bondEls = [];
+  BONDS.forEach(function(b){ var l = svgEl("line", {class: "bond ga"}); chem.appendChild(l); bondEls.push(l); });
+  Object.keys(A).forEach(function(k){
+    var g = svgEl("g", {class: "ga"});
+    var r = A[k].t === "H" ? 11 : 17;
+    g.appendChild(svgEl("circle", {r: r, class: "atom" + A[k].t}));
+    var tx = svgEl("text", {class: "atxt", fill: A[k].t === "H" ? "#555" : "#fff"}); tx.textContent = A[k].t; g.appendChild(tx);
+    chem.appendChild(g); atomEls[k] = g;
+  });
+  var nadBox = svgEl("g", {}), nadR = svgEl("rect", {x: 490, y: 30, width: 140, height: 80, rx: 12, fill: "none", stroke: css("--nad"), "stroke-width": 2, "stroke-dasharray": "5 4"});
+  var nadL = svgEl("text", {x: 560, y: 125, class: "capsub"}); nadBox.appendChild(nadR); nadBox.appendChild(nadL);
+  chem.insertBefore(nadBox, chem.firstChild);
+  var capT = svgEl("text", {x: 260, y: 232, class: "cap"}), capS = svgEl("text", {x: 260, y: 250, class: "capsub"});
+  chem.appendChild(capT); chem.appendChild(capS);
+  var co2 = svgEl("text", {x: 265, y: 140, class: "cap", style: "font-size:28px", opacity: 0}); co2.textContent = "🔥 → CO₂ + H₂O"; chem.appendChild(co2);
+  function setChem(s){
+    cState = s;
+    Object.keys(A).forEach(function(k){
+      var p = A[k].p[s], g = atomEls[k];
+      if (!p || s === 3) { g.setAttribute("opacity", 0); var q = p || A[k].p.filter(Boolean)[0]; g.setAttribute("transform", "translate(" + q[0] + "," + q[1] + ")"); }
+      else { g.setAttribute("opacity", 1); g.setAttribute("transform", "translate(" + p[0] + "," + p[1] + ")"); }
+    });
+    // keep NAD-captured H visible in state 3
+    if (s === 3) ["Ho", "Hc", "Hc2", "Hw"].forEach(function(k){ atomEls[k].setAttribute("opacity", 1); });
+    BONDS.forEach(function(b, i){
+      var a = A[b[0]].p[s], c = A[b[1]].p[s], n = b[2][s], l = bondEls[i];
+      if (!a || !c || !n) { l.setAttribute("opacity", 0); return; }
+      l.setAttribute("opacity", 1);
+      l.setAttribute("x1", a[0]); l.setAttribute("y1", a[1]); l.setAttribute("x2", c[0]); l.setAttribute("y2", c[1]);
+      l.setAttribute("stroke-width", n === 2 ? 9 : 4);
+    });
+    co2.setAttribute("opacity", s === 3 ? 1 : 0);
+    nadR.setAttribute("stroke", css("--nad"));
+    nadR.setAttribute("opacity", s === 0 ? .35 : 1);
+    nadL.textContent = s === 0 ? "NAD⁺ чекає водень" : "NADH: забраний водень";
+    var c = CS[s];
+    capT.textContent = c.name; capS.textContent = c.f; capT.setAttribute("fill", css(c.col));
+    $("#cCard").innerHTML = "<h3>" + c.h + "</h3><p>" + c.p + "</p>";
+  }
+  bindSeg($("#cStep"), function(v){ setChem(+v); });
+  setChem(0);
+  onTheme.push(function(){ setChem(cState); });
+
+  /* ============ PEOPLE ============ */
+  var PEOPLE = [
+    {em: "🧑", h: "Середній дорослий", adh: 60, aldh: 70, p: "Печінка прибирає ≈ 0,1 г спирту на кг ваги за годину. Для 70 кг — близько 7 г, тобто менше ніж порцію на годину."},
+    {em: "👩", h: "Жінки", adh: 55, aldh: 70, p: "Менше ADH у шлунку й менше води в тілі на той самий кілограм. Та сама порція дає вищий рівень у крові, хоча сама печінка працює схоже."},
+    {em: "🧑‍🦰", h: "Варіант ALDH2*2", adh: 60, aldh: 15, p: "Другий цех майже не працює. Ацетальдегід накопичується: обличчя червоніє вже від ковтка. Є приблизно в третини людей у Східній Азії. Ризик раку стравоходу в них від алкоголю значно вищий."},
+    {em: "⚡", h: "«Швидкий» ADH1B*2", adh: 95, aldh: 70, p: "Перший цех працює дуже швидко, ацетальдегід з’являється різко — неприємно, і такі люди в середньому п’ють менше. Поширений у Східній Азії, на Близькому Сході."},
+    {em: "🍺", h: "Хто п’є регулярно", adh: 75, aldh: 65, p: "Вмикається запасний CYP2E1, і спирт прибирається трохи швидше. Але ціна — вільні радикали, гірша взаємодія з ліками, пошкодження печінки. Це не «тренування», а знак навантаження."},
+    {em: "👴", h: "Літні люди", adh: 50, aldh: 60, p: "Менше води в тілі, менше шлункової ADH, часто — ліки. Та сама кількість діє сильніше й довше."},
+    {em: "🧒", h: "Діти й підлітки", adh: 25, aldh: 50, p: "Печінка й мозок ще дозрівають, а запаси глікогену малі. Навіть невелика кількість може різко знизити цукор у крові. Безпечної дози немає."}
+  ];
+  $("#people").innerHTML = PEOPLE.map(function(x){
+    return '<div class="person"><div class="ph"><span class="em">' + x.em + "</span><h3>" + x.h + '</h3></div><div class="mini"><div><span>ADH</span><i style="width:' + x.adh + '%;background:var(--eth)"></i></div><div><span>ALDH</span><i style="width:' + x.aldh + '%;background:var(--ald)"></i></div></div><p>' + x.p + "</p></div>";
+  }).join("");
+
+  /* ============ TIME / FORECAST ============ */
+  var DR = [
+    {id: "beer", em: "🍺", n: "Пиво 0,5 л", ml: 500, abv: 5},
+    {id: "beerS", em: "🍺", n: "Міцне пиво 0,5 л", ml: 500, abv: 7.5},
+    {id: "wine", em: "🍷", n: "Вино, келих 150 мл", ml: 150, abv: 12},
+    {id: "fizz", em: "🥂", n: "Шампанське 150 мл", ml: 150, abv: 11},
+    {id: "shot", em: "🥃", n: "Чарка 50 мл (40%)", ml: 50, abv: 40},
+    {id: "cocktail", em: "🍹", n: "Коктейль ≈ 60 мл міцного", ml: 60, abv: 40},
+    {id: "cider", em: "🍏", n: "Сидр 0,33 л", ml: 330, abv: 5}
+  ];
+  var cnt = {beer: 0, beerS: 0, wine: 2, fizz: 0, shot: 1, cocktail: 0, cider: 0};
+  var drinksEl = $("#drinks");
+  DR.forEach(function(d){
+    var g = d.ml * d.abv / 100 * 0.789;
+    var el = document.createElement("div"); el.className = "drink";
+    el.innerHTML = '<div class="dh"><span class="em">' + d.em + '</span><div><b>' + d.n + '</b><div class="sub">' + nf(d.abv) + "% · ≈ " + nf(g, 0) + ' г спирту</div></div></div><div class="stepper"><button type="button" aria-label="Менше">−</button><output>0</output><button type="button" aria-label="Більше">+</button></div>';
+    var bs = $$("button", el), out = $("output", el);
+    bs[0].addEventListener("click", function(){ cnt[d.id] = Math.max(0, cnt[d.id] - 1); out.textContent = cnt[d.id]; tCalc(); });
+    bs[1].addEventListener("click", function(){ cnt[d.id] = Math.min(20, cnt[d.id] + 1); out.textContent = cnt[d.id]; tCalc(); });
+    out.textContent = cnt[d.id];
+    d.out = out;
+    drinksEl.appendChild(el);
+  });
+  $("#tClear").addEventListener("click", function(){ DR.forEach(function(d){ cnt[d.id] = 0; d.out.textContent = 0; }); tCalc(); });
+  var tFood = 1;
+  bindSeg($("#tFood"), function(v){ tFood = +v; tCalc(); });
+  ["#tW", "#tStart", "#tDur"].forEach(function(s){ $(s).addEventListener("input", tCalc); });
+  function hhmm(h){ var m = Math.round(h * 60) % (24 * 60); if (m < 0) m += 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+  function dayWord(h){ return h >= 48 ? " (післязавтра)" : h >= 24 ? " (наступного дня)" : ""; }
+  function hrs(h){ return h < 1 ? Math.round(h * 60) + " хв" : nf(h, 1) + " год"; }
+  function tCalc(){
+    var w = +$("#tW").value, start = +$("#tStart").value / 2, dur = +$("#tDur").value;
+    $("#tWv").textContent = w + " кг"; $("#tStartV").textContent = hhmm(start); $("#tDurV").textContent = dur ? nf(dur) + " год" : "одним махом";
+    var grams = DR.reduce(function(s, d){ return s + cnt[d.id] * d.ml * d.abv / 100 * 0.789; }, 0);
+    var firstPass = [0.03, 0.10, 0.15][tFood];
+    var foodRate = [1, 1.1, 1.2][tFood];
+    var eff = grams * (1 - firstPass);
+    var absorb = [0.75, 1.5, 2.25][tFood];
+    var rFast = 0.15 * w * foodRate, rMid = 0.10 * w * foodRate, rSlow = 0.07 * w * foodRate;
+    var hFast = eff / rFast, hMid = eff / rMid, hSlow = eff / rSlow;
+    // processing can't finish before the drinking stops + absorption tail
+    var endFast = Math.max(hFast, dur + absorb * 0.6), endMid = Math.max(hMid, dur + absorb * 0.8), endSlow = Math.max(hSlow, dur + absorb);
+    var portions = grams / 10;
+    $("#tOut").innerHTML = grams < 0.5
+      ? '<div><b>0 г</b><span>Додайте напої вище</span></div>'
+      : "<div><b>≈ " + nf(grams, 0) + " г</b><span>чистого спирту — ≈ " + nf(portions, 1) + " порції по 10 г</span></div>" +
+        "<div><b>≈ " + nf(rMid, 1) + " г/год</b><span>типова швидкість печінки при вашій вазі (" + nf(rSlow, 1) + "–" + nf(rFast, 1) + ")</span></div>" +
+        "<div><b>" + nf(endFast, 1) + "–" + nf(endSlow, 1) + " год</b><span>поки печінка не закінчить, від початку</span></div>" +
+        "<div><b>до " + hhmm(start + endSlow) + "</b><span>орієнтовно" + dayWord(start + endSlow) + ", якщо ви «повільний» варіант</span></div>";
+    drawTL(start, dur, absorb, endFast, endSlow, grams);
+    var n = $("#tNote");
+    if (grams < 0.5) { n.className = "status"; n.textContent = "Порахуйте, що випито, і побачите, як довго печінка розбиратиметься."; return; }
+    n.className = "status warn";
+    n.innerHTML = "<b>Як читати прогноз.</b> Межа — це момент, коли печінка, найімовірніше, закінчила зі спиртом. Ще кілька годин після неї тривають недосип, зневоднення й залишки ацетальдегіду, і реакція повільніша за звичну. Ні кава, ні душ, ні сон цей час не скорочують. Це не дозвіл сідати за кермо: у реальної людини швидкість може бути поза цим діапазоном." + (portions >= 6 ? " <b>" + nf(portions, 0) + " порцій за вечір — це вже велике навантаження на печінку; таку кількість лікарі вважають ризикованою навіть разово.</b>" : "");
+  }
+  function drawTL(start, dur, absorb, endFast, endSlow, grams){
+    var W = 720, H = 150, padL = 10, padR = 10, total = Math.max(6, Math.ceil(endSlow + 6)), x = function(h){ return padL + h / total * (W - padL - padR); };
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Шкала часу: всмоктування, робота печінки, хвіст">';
+    for (var h = 0; h <= total; h += (total > 24 ? 4 : total > 12 ? 2 : 1)) {
+      s += '<line x1="' + x(h) + '" x2="' + x(h) + '" y1="20" y2="120" stroke="var(--line)"/>';
+      s += '<text class="ax" x="' + x(h) + '" y="140" text-anchor="middle">' + hhmm(start + h) + "</text>";
+    }
+    if (grams >= 0.5) {
+      var aEnd = dur + absorb;
+      s += '<rect x="' + x(0) + '" y="24" width="' + (x(aEnd) - x(0)) + '" height="26" rx="6" fill="var(--eth)"/>';
+      s += '<text class="ph-t" x="' + (x(0) + 8) + '" y="41">надходить у кров</text>';
+      s += '<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="var(--accent-strong)"/></pattern></defs>';
+      s += '<rect x="' + x(0.2) + '" y="58" width="' + (x(endFast) - x(0.2)) + '" height="26" rx="6" fill="var(--accent-strong)"/>';
+      s += '<rect x="' + x(endFast) + '" y="58" width="' + Math.max(0, x(endSlow) - x(endFast)) + '" height="26" fill="url(#hatch)" opacity=".7"/>';
+      s += '<text class="ph-t" x="' + (x(0.2) + 8) + '" y="75">печінка розбирає</text>';
+      s += '<rect x="' + x(endSlow) + '" y="92" width="' + (x(Math.min(total, endSlow + 6)) - x(endSlow)) + '" height="22" rx="6" fill="var(--warn)"/>';
+      s += '<text class="ph-t" x="' + (x(endSlow) + 8) + '" y="107">«хвіст» до ~6 год</text>';
+      s += '<line x1="' + x(endSlow) + '" x2="' + x(endSlow) + '" y1="14" y2="124" stroke="var(--ink)" stroke-dasharray="3 3"/>';
+      s += '<text class="ax" x="' + x(endSlow) + '" y="12" text-anchor="middle" style="fill:var(--ink);font-weight:600">' + hhmm(start + endSlow) + "</text>";
+    }
+    s += "</svg>";
+    $("#tl").innerHTML = s;
+  }
+  tCalc();
+
+  /* ============ SNACKS ============ */
+  var SN = [
+    {id: "none", em: "🚫", n: "Натщесерце", ka: 6, fp: 0.03, vf: 1, tags: [["bad", "найвищий пік"], ["bad", "найшвидше «б’є»"]],
+      st: "Шлунок порожній, клапан відкритий: спирт майже одразу йде в кишечник і в кров.", lv: "Печінка отримує все одразу, а працює з тією ж швидкістю — більше спирту кружляє в крові. Плюс без їжі падає цукор.", tip: "Найгірший варіант і для самопочуття, і для печінки."},
+    {id: "salo", em: "🥓", n: "Сало, ковбаса, сир", ka: 1.6, fp: 0.15, vf: 1.15, tags: [["ok", "пік помітно нижчий"], ["warn", "жир — на потім"]],
+      st: "Жир найсильніше гальмує вихід зі шлунка. Спирт довше лежить у шлунку, і шлункова ADH встигає розібрати частину.", lv: "Поки є спирт, печінка відкладає жир «на потім». Регулярно — шлях до жирової печінки.", tip: "Народна мудрість частково права: сало справді сповільнює. Але не «нейтралізує» і не захищає печінку."},
+    {id: "shashlyk", em: "🍖", n: "Шашлик, м’ясо", ka: 1.7, fp: 0.15, vf: 1.2, tags: [["ok", "пік нижчий"], ["ok", "ситно надовго"]],
+      st: "Білок і жир — ситна їжа, шлунок працює довго, спирт надходить рівномірно.", lv: "Після ситної їжі через печінку тече більше крові, і вона прибирає спирт трохи швидше — на десятки відсотків, не в рази.", tip: "Добрий варіант, якщо їсти до і під час, а не «на завершення»."},
+    {id: "bread", em: "🍞", n: "Хліб, картопля, каша", ka: 2.2, fp: 0.12, vf: 1.1, tags: [["ok", "пік нижчий"], ["ok", "цукор стабільніший"]],
+      st: "Вуглеводи теж затримують спирт у шлунку, хоча слабше за жир.", lv: "Дають глюкозу саме тоді, коли печінка не може її робити (NAD⁺ зайнятий). Менше ризик нічного падіння цукру.", tip: "Проста й корисна закуска: менше «провалів» у самопочутті."},
+    {id: "meal", em: "🍲", n: "Ситний обід: суп + друге", ka: 1.3, fp: 0.18, vf: 1.25, tags: [["ok", "найнижчий пік"], ["ok", "найпізніший пік"]],
+      st: "Повний шлунок — найдовша затримка. Пік може бути вдвічі нижчим, ніж натщесерце.", lv: "Печінка отримує спирт поступово й справляється з меншою чергою.", tip: "Найкраще, що можна зробити: поїсти до того, як пити."},
+    {id: "pickles", em: "🥒", n: "Солоні огірки, капуста", ka: 4.5, fp: 0.05, vf: 1.02, tags: [["warn", "майже не гальмує"], ["ok", "сіль і вода"]],
+      st: "Майже немає жиру й калорій, тож шлунок швидко спорожнюється — ефект на всмоктування малий.", lv: "На ADH не впливають. Розсіл зранку повертає трохи солі й води — тому й допомагає від сухості, але алкоголь не прибирає.", tip: "Смачно «закушувати» чарку, але як захист — слабко. Краще разом із ситною їжею."},
+    {id: "nuts", em: "🥜", n: "Солоні горішки, чипси", ka: 3.5, fp: 0.06, vf: 1.03, tags: [["warn", "ефект слабкий"], ["bad", "хочеться пити"]],
+      st: "Жиру трохи є, але жменька — це мало, ефект невеликий.", lv: "Сіль викликає спрагу, а спрагу часто «заливають» ще одним напоєм. Барні горішки — недарма безкоштовні.", tip: "Якщо закушуєте солоним — пийте воду поруч."},
+    {id: "fruit", em: "🍇", n: "Фрукти, сік, солодке", ka: 3.0, fp: 0.08, vf: 1.05, tags: [["warn", "помірно"], ["ok", "трохи цукру"]],
+      st: "Цукри трохи затримують шлунок, але слабше за жир і білок.", lv: "Фруктоза в теорії трохи прискорює повернення NAD⁺, але ефект у реальності невеликий — мед ложками не «протверезить».", tip: "Добре проти падіння цукру, але не «прискорювач» печінки."},
+    {id: "soda", em: "🥤", n: "Газований міксер (кола, тонік)", ka: 8, fp: 0.02, vf: 1, tags: [["bad", "швидше всмоктується"], ["bad", "легко пити багато"]],
+      st: "Газ розтягує шлунок і прискорює його спорожнення — спирт іде в кров ще швидше, ніж чистий.", lv: "Печінці байдуже, з чим спирт, але вона отримує його різкіше. Солодкий смак маскує міцність.", tip: "Коктейлі з газованим «б’ють» швидше, ніж здається."}
+  ];
+  var sSel = "salo", sDose = 2, snackEl = $("#snackList");
+  SN.forEach(function(x){
+    var b = document.createElement("button"); b.type = "button"; b.className = "snack"; b.dataset.id = x.id;
+    b.innerHTML = '<span class="em">' + x.em + "</span>" + x.n;
+    b.addEventListener("click", function(){ sSel = x.id; renderSnack(); });
+    snackEl.appendChild(b);
+  });
+  bindSeg($("#sDose"), function(v){ sDose = +v; renderSnack(); });
+  function simulate(x, dose){
+    var S = dose * (1 - x.fp), B = 0, dt = 1 / 120, Vm = 0.62 * x.vf, Km = 0.08, pts = [], peak = 0, tp = 0;
+    for (var t = 0; t <= 6.0001; t += dt) {
+      pts.push([t, B]);
+      if (B > peak) { peak = B; tp = t; }
+      var ab = x.ka * S * dt, el = Vm * B / (Km + B) * dt;
+      S -= ab; B = Math.max(0, B + ab - el);
+    }
+    var end = 6; for (var i = pts.length - 1; i > 0; i--) { if (pts[i][1] > 0.01) { end = pts[i][0]; break; } }
+    return {pts: pts, peak: peak, tp: tp, end: end};
+  }
+  var base2 = simulate(SN[0], 2).peak;
+  function renderSnack(){
+    $$(".snack", snackEl).forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.id === sSel ? "true" : "false"); });
+    var x = SN.filter(function(s){ return s.id === sSel; })[0];
+    var e = simulate(SN[0], sDose), r = simulate(x, sDose);
+    var W = 720, H = 280, L = 44, R = 16, T = 18, Bm = 34, xmax = 6;
+    var ymax = Math.max(60, Math.ceil(e.peak / base2 * 100 / 20) * 20 + 10);
+    var X = function(t){ return L + t / xmax * (W - L - R); }, Y = function(v){ return T + (1 - v / base2 * 100 / ymax) * (H - T - Bm); };
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Графік рівня спирту в крові з закускою і натщесерце"><g class="grid">';
+    for (var g = 0; g <= ymax; g += 20) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g * base2 / 100) + '" y2="' + Y(g * base2 / 100) + '"/><text x="' + (L - 6) + '" y="' + (Y(g * base2 / 100) + 4) + '" text-anchor="end">' + g + "</text>";
+    for (var h = 0; h <= xmax; h++) s += '<text x="' + X(h) + '" y="' + (H - 12) + '" text-anchor="middle">' + h + " год</text>";
+    s += "</g>";
+    function path(sim){ return sim.pts.filter(function(p, i){ return i % 4 === 0; }).map(function(p, i){ return (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join(""); }
+    s += '<path d="' + path(e) + '" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="6 5"/>';
+    if (x.id !== "none") {
+      s += '<path d="' + path(r) + 'L' + X(6) + " " + Y(0) + "L" + X(0) + " " + Y(0) + 'Z" fill="var(--accent-strong)" opacity=".08"/>';
+      s += '<path d="' + path(r) + '" fill="none" stroke="var(--accent-strong)" stroke-width="3"/>';
+    }
+    var pk = x.id === "none" ? e : r;
+    s += '<circle cx="' + X(pk.tp) + '" cy="' + Y(pk.peak) + '" r="5" fill="var(--accent-strong)"/>';
+    s += '<text x="' + (X(pk.tp) + 8) + '" y="' + (Y(pk.peak) - 8) + '" style="fill:var(--ink);font-weight:600">пік ' + Math.round(pk.peak / base2 * 100) + " · через " + hrs(pk.tp) + "</text>";
+    s += '<text x="' + L + '" y="' + (T - 4) + '">рівень у крові, відн. од.</text></svg>';
+    $("#sChart").innerHTML = s;
+    var dPeak = Math.round((1 - r.peak / e.peak) * 100);
+    var tags = x.tags.slice();
+    if (x.id !== "none") tags.unshift(["acc", dPeak > 0 ? "пік нижчий на " + dPeak + "%" : "пік не нижчий"]);
+    $("#sTags").innerHTML = tags.map(function(t){ return '<span class="tag ' + t[0] + '">' + t[1] + "</span>"; }).join("");
+    $("#sInfo").innerHTML =
+      '<div class="cell eth"><h3>У шлунку</h3><p>' + x.st + "</p></div>" +
+      '<div class="cell hot"><h3>У печінці</h3><p>' + x.lv + "</p></div>" +
+      '<div class="cell good"><h3>Висновок</h3><p>' + x.tip + "</p></div>";
+  }
+  renderSnack();
+
+  /* ============ MYTHS ============ */
+  var MY = [
+    {em: "☕", h: "Кава протверезить", v: ["bad", "міф"], p: "Кава не впливає на ADH. Вона знімає сонливість, і людина почувається тверезішою, ніж є, — це навіть небезпечніше."},
+    {em: "🚿", h: "Холодний душ", v: ["bad", "міф"], p: "Бадьорить на кілька хвилин, але печінка працює з тією ж швидкістю. Спирту в крові не меншає."},
+    {em: "🥓", h: "Сало перед застіллям «захищає»", v: ["warn", "частково"], p: "Жир справді сповільнює всмоктування, і пік нижчий. Але весь спирт однаково дійде до печінки — просто пізніше. Печінку сало не захищає."},
+    {em: "⚫", h: "Активоване вугілля", v: ["bad", "міф"], p: "Вугілля майже не зв’язує етанол: молекула надто маленька, а всмоктується швидко. Допомагає при деяких отруєннях, але не тут."},
+    {em: "🥒", h: "Розсіл від похмілля", v: ["warn", "частково"], p: "Повертає сіль і воду, втрачені через пригнічений вазопресин. Від сухості й слабкості допомагає. Алкоголь не прибирає."},
+    {em: "🏃", h: "Пропотіти в сауні чи спортом", v: ["bad", "міф і ризик"], p: "З потом виходить лише кілька відсотків спирту. А сауна на тлі алкоголю — зайве навантаження на серце й ризик зневоднення."},
+    {em: "🍋", h: "Лимон, мед, «антипохмілин»", v: ["warn", "майже ні"], p: "Фруктоза трохи допомагає повернути NAD⁺, але в реальних кількостях ефект малий. Жодна добавка не робить печінку вдвічі швидшою."},
+    {em: "😴", h: "Поспати — і все пройде", v: ["warn", "лише час"], p: "Сон не прискорює печінку. Він просто дає часу минути. Якщо пили до ночі, зранку спирт ще може бути в крові."},
+    {em: "💧", h: "Вода між келихами", v: ["ok", "працює"], p: "Не прискорює печінку, але сповільнює темп пиття й зменшує зневоднення. Зранку помітно легше."}
+  ];
+  $("#mythList").innerHTML = MY.map(function(m){
+    return '<button type="button" class="myth" aria-pressed="false"><div class="in"><div class="f"><span class="em">' + m.em + "</span><h3>«" + m.h + '»</h3><span class="hint">натисніть, щоб перевірити →</span></div><div class="b"><span class="tag ' + m.v[0] + '">' + m.v[1] + "</span><h3>" + m.h + "</h3><p>" + m.p + "</p></div></div></button>";
+  }).join("");
+  $$(".myth").forEach(function(b){ b.addEventListener("click", function(){ var on = !b.classList.contains("flip"); b.classList.toggle("flip", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); });
+
+  /* ============ QUIZ ============ */
+  var QUIZ = [
+    {q: "Який фермент робить першу операцію з алкоголем у печінці?", o: ["Алкогольдегідрогеназа (ADH)", "Амілаза", "Інсулін", "Пепсин"], a: 0, w: "ADH перетворює етанол на ацетальдегід. Амілаза й пепсин розщеплюють їжу, інсулін — гормон."},
+    {q: "Що токсичніше: етанол чи ацетальдегід?", o: ["Етанол", "Ацетальдегід", "Однаково", "Обидва нешкідливі"], a: 1, w: "Ацетальдегід — проміжний продукт, у рази токсичніший. Тому важливо, щоб другий цех (ALDH) встигав."},
+    {q: "Чому печінку не можна «розігнати»?", o: ["Через брак кисню", "Ферменту ADH і помічника NAD⁺ обмежена кількість, вони вже працюють на максимумі", "Печінка спить уночі", "Можна — кавою"], a: 1, w: "ADH насичується вже після першої порції, а NAD⁺ відновлюється з постійною швидкістю."},
+    {q: "Що робить сало чи інша жирна закуска?", o: ["Розщеплює алкоголь у шлунку", "Сповільнює вихід вмісту шлунка — пік нижчий і пізніший", "Прискорює роботу печінки вдвічі", "Нічого"], a: 1, w: "Жир тримає клапан шлунка закритим довше. Спирт усе одно дійде до печінки, але рівномірніше."},
+    {q: "Скільки приблизно спирту прибирає печінка людини 70 кг за годину?", o: ["≈ 1 г", "≈ 7 г", "≈ 50 г", "≈ 100 г"], a: 1, w: "≈ 0,1 г на кг ваги за годину. Це трохи менше ніж одна стандартна порція (10 г)."},
+    {q: "Чому від коктейлю з колою чи тоніком може «вдарити» швидше?", o: ["У колі є спирт", "Газ прискорює спорожнення шлунка", "Цукор блокує ADH", "Це міф"], a: 1, w: "Вуглекислий газ розтягує шлунок і пришвидшує перехід спирту в кишечник, де він всмоктується найшвидше."},
+    {q: "Чому після випивки натщесерце може трусити й хотітися солодкого?", o: ["Через кофеїн", "Печінка не може робити глюкозу, бо NAD⁺ зайнятий алкоголем", "Через сіль", "Через вітамін C"], a: 1, w: "Утворення глюкози в печінці теж потребує NAD⁺. Поки йде переробка спирту, цукор може падати."},
+    {q: "Що реально допомагає печінці у вечір застілля?", o: ["Кава наприкінці", "Холодний душ", "Поїсти до, пити повільно, вода між келихами, і менше пити", "Активоване вугілля"], a: 2, w: "Печінка має фіксовану швидкість. Допомагає лише те, що зменшує кількість і темп: їжа, повільний темп, вода."}
+  ];
+  function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var answered = 0, correct = 0, qbox = $("#quizBox");
+  QUIZ.forEach(function(item, qi){
+    var d = document.createElement("div"); d.className = "qq";
+    d.innerHTML = "<h3>" + (qi + 1) + ". " + item.q + '</h3><div class="opts">' + shuffle(item.o.map(function(o, oi){ return '<button type="button" data-i="' + oi + '">' + o + "</button>"; })).join("") + '</div><p class="why" hidden></p>';
+    $$("button", d).forEach(function(b){
+      b.addEventListener("click", function(){
+        var ok = +b.dataset.i === item.a;
+        $$("button", d).forEach(function(x){ x.disabled = true; if (+x.dataset.i === item.a) x.classList.add("right"); });
+        if (!ok) b.classList.add("wrong");
+        var why = $(".why", d); why.hidden = false; why.textContent = (ok ? "Правильно. " : "Не зовсім. ") + item.w;
+        answered++; if (ok) correct++;
+        renderScore();
+      });
+    });
+    qbox.appendChild(d);
+  });
+  function renderScore(){
+    var s = $("#score");
+    if (!answered) { s.innerHTML = '<span class="muted">Відповідайте на питання — рахунок з’явиться тут.</span>'; return; }
+    var msg = answered < QUIZ.length ? "" : correct === QUIZ.length ? "Чудово, ви знаєте, як працює печінка." : correct >= 5 ? "Добре. Перегляньте пояснення до помилок." : "Пройдіться ще раз по «Заводу в клітині» й «Закусках».";
+    s.innerHTML = "<b>" + correct + " / " + QUIZ.length + "</b><span>правильних з " + answered + " відповідей. " + msg + '</span><button class="btn" type="button" id="qReset">Почати знову</button>';
+    $("#qReset").addEventListener("click", function(){
+      answered = 0; correct = 0;
+      $$(".qq", qbox).forEach(function(d){ $$("button", d).forEach(function(x){ x.disabled = false; x.classList.remove("right", "wrong"); }); $(".why", d).hidden = true; });
+      renderScore();
+    });
+  }
+  renderScore();
+  applyTheme();
+})();
+</script>
+</body>
+</html>
